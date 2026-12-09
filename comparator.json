@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture66.conjecture66",
+    "WrittenOnTheWallII.GraphConjecture66.conjecture66_global",
+    "WrittenOnTheWallII.GraphConjecture66.conjecture66_floor",
+    "WrittenOnTheWallII.GraphConjecture66.conjecture66_floor_global"
+  ],
+  "definition_names": [
+    "SimpleGraph.largestInducedForestSize",
+    "WrittenOnTheWallII.GraphConjecture66.freq",
+    "WrittenOnTheWallII.GraphConjecture66.IsEvenMode",
+    "WrittenOnTheWallII.GraphConjecture66.IsEvenModeGlobal",
+    "WrittenOnTheWallII.GraphConjecture66.ratio"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

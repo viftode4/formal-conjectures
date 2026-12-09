@@ -1,0 +1,39 @@
+version: "v0.4"
+project:
+  name: "Written on the Wall II, Conjecture 66"
+  description: >-
+    Four Lean refutations of the Graffiti.pc forest-number bound for a connected
+    graph. A 37-vertex graph has forest number 25 and complement mode 34.
+    This yields right-hand sides 28 and 26 with ceiling and floor,
+    respectively. Both readings of the even mode give 34.
+  authors: ["SLIME"]
+  responsible_maintainers: ["Vlad George Iftode"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors: ["Ermelinda DeLaViña"]
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf"
+    type: "catalogue"
+    location: "Conjecture 66"
+    relationship: "independently-proves"
+  - title: "A counterexample to a conjecture of Graffiti.pc on the forest number"
+    authors: ["Deep Bhattacharjee"]
+    id: "https://hexagonmath.org/pdf/2610.00501v1"
+    type: "paper"
+    relationship: "background"
+    note: "The paper's choice of the smallest even degree among the global modes guides the second reading."
+status:
+  scope: "The four negated statements in Challenge.lean and matching proofs in Solution.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "autonomous"
+      tool_setup: "SLIME prepared the formalization and used Lean to check it."
+review:
+  status: "self-assessed"
+  notes: "The upstream review identified the global mode tie-break and requested external proof references."
