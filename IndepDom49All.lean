@@ -49,7 +49,7 @@ theorem lower_bound (M O : Finset V)
     -- the 24 vertices of O not adjacent to m all lie in D
     set S := O.filter (fun v => ¬ G.Adj m v) with hS
     have hScard : S.card = 24 := by
-      have h := Finset.filter_card_add_filter_neg_card_eq_card (s := O) (G.Adj m)
+      have h := Finset.card_filter_add_card_filter_neg (s := O) (G.Adj m)
       rw [hcount m hmM, hOcard] at h
       omega
     have hSD : S ⊆ D := by
@@ -61,7 +61,7 @@ theorem lower_bound (M O : Finset V)
       · have hwM : w ∈ M := nbrM v hvO w hvw
         have hwm : w = m := uniq w hwD hwM
         subst hwm
-        exact absurd (G.symm hvw) hvn
+        exact absurd hvw.symm hvn
     have hmS : m ∉ S := by
       intro h
       rw [hS, Finset.mem_filter] at h
@@ -267,16 +267,16 @@ theorem hdisj : ∀ v : Fin 49, v ∈ M → v ∉ O := by
   omega
 
 theorem hMclique : ∀ a ∈ M, ∀ b ∈ M, a ≠ b → G.Adj a b := by
-  decide
+  decide +kernel
 
 theorem hOindep : ∀ a ∈ O, ∀ b ∈ O, ¬ G.Adj a b := by
-  decide
+  decide +kernel
 
 theorem hOcard : O.card = 42 := by
   decide
 
 theorem hcount : ∀ m ∈ M, (O.filter (G.Adj m)).card = 18 := by
-  decide
+  decide +kernel
 
 /-- Every independent dominating set of the 49-vertex witness has at least 25 vertices. -/
 theorem indep_dom_ge_25 {D : Finset (Fin 49)} (hD : IndepDom49.IsIndepDom G D) :
