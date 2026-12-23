@@ -49,7 +49,7 @@ theorem lower_bound (M O : Finset V)
     -- the 24 vertices of O not adjacent to m all lie in D
     set S := O.filter (fun v => ¬ G.Adj m v) with hS
     have hScard : S.card = 24 := by
-      have h := Finset.card_filter_add_card_filter_neg (s := O) (G.Adj m)
+      have h := Finset.card_filter_add_card_filter_not (s := O) (G.Adj m)
       rw [hcount m hmM, hOcard] at h
       omega
     have hSD : S ⊆ D := by
