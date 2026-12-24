@@ -1,4 +1,5 @@
 import Mathlib
+import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
 
 /-!
 Lower bound for the 49-vertex witness (work/wowii430c/proof/lower-bound-25.md).
@@ -77,6 +78,21 @@ theorem lower_bound (M O : Finset V)
       · exact absurd (nbrM v hv w hvw) (hm w hwD)
     have := Finset.card_le_card hOD
     omega
+
+
+/-- Bridge to Mathlib's `IsIndepSet` / `IsDominating` on the coerced finset (the statement of
+`indepDominating_card_ge_25` in the FC file). -/
+theorem fc_bridge (M O : Finset V)
+    (hcover : ∀ v, v ∈ M ∨ v ∈ O)
+    (hdisj : ∀ v, v ∈ M → v ∉ O)
+    (hMclique : ∀ a ∈ M, ∀ b ∈ M, a ≠ b → G.Adj a b)
+    (hOindep : ∀ a ∈ O, ∀ b ∈ O, ¬ G.Adj a b)
+    (hOcard : O.card = 42)
+    (hcount : ∀ m ∈ M, (O.filter (G.Adj m)).card = 18)
+    (D : Finset V) (hind : G.IsIndepSet (D : Set V)) (hdom : G.IsDominating (D : Set V)) :
+    25 ≤ D.card :=
+  lower_bound G M O hcover hdisj hMclique hOindep hOcard hcount
+    ⟨fun a ha b hb hab => hind ha hb hab, fun v => hdom v⟩
 
 end IndepDom49
 
