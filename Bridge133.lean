@@ -752,7 +752,7 @@ noncomputable def fcF (n : ℕ) : ℕ :=
 
 theorem degree_comap_equiv {V W : Type} [Fintype V] [Fintype W] (e : W ≃ V) (G : SimpleGraph V) (w : W) :
     (G.comap e).degree w = G.degree (e w) := by
-  simp_rw [← ncard_neighborSet, neighborSet_comap]
+  simp_rw [← SimpleGraph.ncard_neighborSet, SimpleGraph.neighborSet_comap]
   exact Set.ncard_preimage_of_injective_subset_range e.injective (fun x _ => e.surjective x)
 
 theorem fcF_le (n : ℕ) (hn : 64 ≤ n) : fcF n ≤ erdos133Function n := by
