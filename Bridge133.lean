@@ -61,11 +61,9 @@ theorem transfer_card {V : Type} [Fintype V] (n : ℕ) (h : Fintype.card V = n)
 theorem diam_two_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph (Fin n))
     (ht : G.CliqueFree 3) :
     HasDiameterTwo' G ↔ G.diam = 2 := by
-  have h0 : (0 : Fin n) ≠ ⟨1, by omega⟩ := by simp [Fin.ext_iff]
   constructor
   · intro h
     have hconn : G.Connected := by
-      haveI : Nonempty (Fin n) := ⟨0⟩
       refine ⟨fun u v => ?_⟩
       by_cases huv : u = v
       · subst huv; rfl
