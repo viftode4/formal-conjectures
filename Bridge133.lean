@@ -753,14 +753,17 @@ noncomputable def fcF (n : ℕ) : ℕ :=
 theorem ncard_nbr_eq_degree {U : Type} [Fintype U] (H : SimpleGraph U) (x : U) :
     (H.neighborSet x).ncard = H.degree x := by
   first
-  | exact SimpleGraph.ncard_neighborSet H x
-  | simp [SimpleGraph.ncard_neighborSet]
-  | rw [← Set.Nat.card_coe_set_eq, Nat.card_eq_fintype_card, SimpleGraph.card_neighborSet_eq_degree]
-  | simp [← Set.fintypeCard_eq_ncard, SimpleGraph.card_neighborSet_eq_degree]
+  | (exact SimpleGraph.ncard_neighborSet H x)
+  | (simp [SimpleGraph.ncard_neighborSet]; done)
+  | (rw [← Set.Nat.card_coe_set_eq, Nat.card_eq_fintype_card, SimpleGraph.card_neighborSet_eq_degree]; done)
+  | (rw [← SimpleGraph.card_neighborSet_eq_degree, Set.ncard_eq_toFinset_card']; simp; done)
+  | (simp [← Set.fintypeCard_eq_ncard, SimpleGraph.card_neighborSet_eq_degree]; done)
 
 theorem degree_comap_equiv {V W : Type} [Fintype V] [Fintype W] (e : W ≃ V) (G : SimpleGraph V) (w : W) :
     (G.comap e).degree w = G.degree (e w) := by
-  rw [← ncard_nbr_eq_degree, ← ncard_nbr_eq_degree, SimpleGraph.neighborSet_comap]
+  have h1 := ncard_nbr_eq_degree (G.comap e) w
+  have h2 := ncard_nbr_eq_degree G (e w)
+  rw [← h1, ← h2, SimpleGraph.neighborSet_comap]
   exact Set.ncard_preimage_of_injective_subset_range e.injective (fun x _ => e.surjective x)
 
 theorem fcF_le (n : ℕ) (hn : 64 ≤ n) : fcF n ≤ erdos133Function n := by
