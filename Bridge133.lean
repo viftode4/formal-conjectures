@@ -61,6 +61,41 @@ theorem transfer_card {V : Type} [Fintype V] (n : ℕ) (h : Fintype.card V = n)
 theorem diam_two_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph (Fin n))
     (ht : G.CliqueFree 3) :
     HasDiameterTwo' G ↔ G.diam = 2 := by
-  sorry
+  have h0 : (0 : Fin n) ≠ ⟨1, by omega⟩ := by simp [Fin.ext_iff]
+  constructor
+  · intro h
+    have hconn : G.Connected := by
+      haveI : Nonempty (Fin n) := ⟨0⟩
+      refine ⟨fun u v => ?_⟩
+      by_cases huv : u = v
+      · subst huv; rfl
+      · rcases h u v huv with h1 | ⟨z, h1, h2⟩
+        · exact h1.reachable
+        · exact h1.reachable.trans h2.reachable
+    obtain ⟨a, b, hab, hnab⟩ : ∃ a b : Fin n, a ≠ b ∧ ¬ G.Adj a b := by
+      by_contra hc
+      push_neg at hc
+      let p : Fin n := ⟨0, by omega⟩
+      let q : Fin n := ⟨1, by omega⟩
+      let r : Fin n := ⟨2, by omega⟩
+      have hpq : p ≠ q := by simp [p, q, Fin.ext_iff]
+      have hpr : p ≠ r := by simp [p, r, Fin.ext_iff]
+      have hqr : q ≠ r := by simp [q, r, Fin.ext_iff]
+      apply ht {p, q, r}
+      refine ⟨?_, ?_⟩
+      · intro x hx y hy hxy
+        simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+          Set.mem_singleton_iff] at hx hy
+        rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+          first | exact absurd rfl hxy | exact hc _ _ hxy
+      · rw [Finset.card_eq_three]; exact ⟨p, q, r, hpq, hpr, hqr, rfl⟩
+    have hd : ∀ u v, G.dist u v ≤ 2 := by
+      intro u v
+      sorry
+    have hpos : 2 ≤ G.dist a b := by
+      sorry
+    sorry
+  · intro h x y hxy
+    sorry
 
 end Bridge133
