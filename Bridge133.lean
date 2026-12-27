@@ -64,6 +64,7 @@ theorem diam_two_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph (Fin n))
   constructor
   · intro h
     have hconn : G.Connected := by
+      have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
       refine ⟨fun u v => ?_⟩
       by_cases huv : u = v
       · subst huv; rfl
