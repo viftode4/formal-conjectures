@@ -1,5 +1,5 @@
 name: citry
-on: {push: {branches: [ci-try-1798310546]}}
+on: {push: {branches: [ci-try-1798353935]}}
 jobs:
   t:
     runs-on: ubuntu-24.04
