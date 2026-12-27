@@ -88,6 +88,7 @@ theorem diam_two_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph (Fin n))
         rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
           first | exact absurd rfl hxy | exact hc _ _ hxy
       · rw [Finset.card_eq_three]; exact ⟨p, q, r, hpq, hpr, hqr, rfl⟩
+    have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
     have hfin : G.ediam ≠ ⊤ := SimpleGraph.connected_iff_ediam_ne_top.mp hconn
     have hpos : 2 ≤ G.dist a b := by
       have h1 : G.dist a b ≠ 1 := fun h' => hnab (SimpleGraph.dist_eq_one_iff_adj.mp h')
@@ -114,6 +115,7 @@ theorem diam_two_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph (Fin n))
       by_contra hnc
       have := SimpleGraph.diam_eq_zero_of_not_connected hnc
       omega
+    have : Nonempty (Fin n) := ⟨x⟩
     have hle : G.dist x y ≤ 2 := by
       have := SimpleGraph.dist_le_diam (SimpleGraph.connected_iff_ediam_ne_top.mp hc) (u := x) (v := y)
       omega
