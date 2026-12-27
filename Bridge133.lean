@@ -90,11 +90,31 @@ theorem diam_two_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph (Fin n))
       · rw [Finset.card_eq_three]; exact ⟨p, q, r, hpq, hpr, hqr, rfl⟩
     have hd : ∀ u v, G.dist u v ≤ 2 := by
       intro u v
-      sorry
+      by_cases huv : u = v
+      · subst huv; simp
+      · rcases h u v huv with h1 | ⟨z, h1, h2⟩
+        · have := SimpleGraph.dist_le (SimpleGraph.Walk.cons h1 SimpleGraph.Walk.nil)
+          simpa using this
+        · have := SimpleGraph.dist_le
+            (SimpleGraph.Walk.cons h1 (SimpleGraph.Walk.cons h2 SimpleGraph.Walk.nil))
+          simpa using this
     have hpos : 2 ≤ G.dist a b := by
-      sorry
-    sorry
+      have h1 : G.dist a b ≠ 1 := fun h' => hnab (SimpleGraph.dist_eq_one_iff_adj.mp h')
+      have h0 : G.dist a b ≠ 0 := fun h' => hab ((hconn.preconnected a b).dist_eq_zero_iff.mp h')
+      omega
+    apply le_antisymm
+    · exact SimpleGraph.diam_le_of_forall_dist_le (hd)
+    · have := SimpleGraph.dist_le_diam hconn a b
+      omega
   · intro h x y hxy
+    have hc : G.Connected := by
+      by_contra hnc
+      have : G.diam = 0 := SimpleGraph.diam_eq_zero_of_not_connected hnc
+      omega
+    have hle : G.dist x y ≤ 2 := by
+      have := SimpleGraph.dist_le_diam hc x y
+      omega
+    obtain ⟨p, hp⟩ := (hc.preconnected x y).exists_walk_length_eq_dist
     sorry
 
 end Bridge133
