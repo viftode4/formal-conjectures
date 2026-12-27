@@ -607,6 +607,7 @@ theorem erdos_133 :
   exact ⟨erdos133_two_sided, erdos133_isTheta,
     erdos133_ratio_not_tendsto_atTop⟩
 
+open SimpleGraph
 
 def HasDiameterTwo' {V : Type*} (G : SimpleGraph V) : Prop :=
   ∀ x y, x ≠ y → G.Adj x y ∨ ∃ z, G.Adj x z ∧ G.Adj z y
@@ -749,7 +750,7 @@ with diameter `2`. -/
 noncomputable def fcF (n : ℕ) : ℕ :=
   sInf {d | ∃ G : SimpleGraph (Fin n), G.CliqueFree 3 ∧ G.diam = 2 ∧ ∀ v, G.degree v ≤ d}
 
-theorem degree_comap_equiv {V W : Type} [Fintype V] (e : W ≃ V) (G : SimpleGraph V) (w : W) :
+theorem degree_comap_equiv {V W : Type} [Fintype V] [Fintype W] (e : W ≃ V) (G : SimpleGraph V) (w : W) :
     (G.comap e).degree w = G.degree (e w) := by
   simp_rw [← ncard_neighborSet, neighborSet_comap]
   exact Set.ncard_preimage_of_injective_subset_range e.injective (fun x _ => e.surjective x)
