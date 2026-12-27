@@ -763,7 +763,8 @@ theorem degree_comap_equiv {V W : Type} [Fintype V] [Fintype W] (e : W ≃ V) (G
     (G.comap e).degree w = G.degree (e w) := by
   have h1 := ncard_nbr_eq_degree (G.comap e) w
   have h2 := ncard_nbr_eq_degree G (e w)
-  rw [← h1, ← h2, SimpleGraph.neighborSet_comap]
+  refine h1.symm.trans (Eq.trans ?_ h2)
+  rw [SimpleGraph.neighborSet_comap]
   exact Set.ncard_preimage_of_injective_subset_range e.injective (fun x _ => e.surjective x)
 
 theorem fcF_le (n : ℕ) (hn : 64 ≤ n) : fcF n ≤ erdos133Function n := by
