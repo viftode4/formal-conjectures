@@ -798,8 +798,8 @@ theorem fc_erdos_133 : ¬ Filter.Tendsto (fun n : ℕ => (fcF n : ℝ) / Real.sq
 
 #print axioms fc_erdos_133
 
-/-- The formal-conjectures definition of `f`, as in `FormalConjectures/ErdosProblems/133.lean`. -/
 open scoped Classical in
+/-- The formal-conjectures definition of `f`. -/
 noncomputable def f (n : ℕ) : ℕ :=
   sInf {d | ∃ G : SimpleGraph (Fin n), G.CliqueFree 3 ∧ G.diam = 2 ∧ ∀ v, G.degree v ≤ d}
 
